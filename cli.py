@@ -4,11 +4,8 @@ from typing import List
 from formatter import Styles, show_style
 
 
-def show_all_styles():
-    all_styles: List[str] = [
-        f'{style.value}. {style.name}'.lower()
-        for style in Styles.STYLE_MAPPING.values()
-    ]
+def show_all_styles(db_config):
+    all_styles: List[str] = db_config.list()
     print('\n'.join(all_styles))
 
 
@@ -16,10 +13,10 @@ def chosen_style_exists(chosen_style: str) -> bool:
     return chosen_style in Styles.STYLE_MAPPING
 
 
-def handle_arguments(parser: argparse.ArgumentParser):
+def handle_arguments(parser: argparse.ArgumentParser, db_config):
     arguments = parser.parse_args()
     if arguments.show_styles:
-        show_all_styles()
+        show_all_styles(db_config)
         return
     if not arguments.chosen_style:
         parser.print_help()
@@ -31,7 +28,7 @@ def handle_arguments(parser: argparse.ArgumentParser):
                arguments.text)
 
 
-def init_argparser():
+def init_argparser(db_config):
     parser = argparse.ArgumentParser(
         description='This is parser for the formatter flags')
     parser.add_argument('-a',
@@ -47,4 +44,4 @@ def init_argparser():
                         action='store',
                         help='text for formatting',
                         nargs='?')
-    handle_arguments(parser)
+    handle_arguments(parser, db_config)
