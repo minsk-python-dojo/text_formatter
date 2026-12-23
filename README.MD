@@ -1,60 +1,28 @@
 ## Text Formatter
 
-### Задача
+Консольное приложение на Python для форматирования пользовательского текста.
 
-Ваша задача - реализовать программу для форматирования / стилизации пользовательского текста.
-Первый этап - консольное приложение.
-У пользователя должна быть возможность из консоли передать текст вашей программе, например:
+### Возможности
 
-```shell
-$ text_formatter "Some user text"
-```
+- стили: `plain_text` (без изменений), `hash_border` (обрамление `###`), `at_sign` (обрамление `@@@@ ... @@@`);
+- вывод списка стилей: `python main --all-styles`;
+- форматирование текста выбранным стилем: `python main --style <стиль> "<текст>"`.
 
-или
+### Пример
 
 ```shell
-$ text_formatter Some user text
-```
-
-После этого прорамма должна предложить пользователю выбор из нескольких стилей:
-
-```shell
-Please Choose style:
-
-1. Plain text.
-2. Hashtag border.
-3. At sign surround.
->
-```
-
-После того как пользователь выбрал стиль, отображается отформатированный вариант его текста,
-после чего он может выбрать другой стиль:
-
-```shell
-Please Choose style:
-
-1. Plain text.
-2. Hashtag border.
-3. At sign surround.
-> 2
-
-####
+$ python main --style hash_border "Some user text"
+###
 Some user text
-####
+###
 
-
-Please Choose style:
-
-1. Plain text.
-2. Hashtag border.
-3. At sign surround.
-> 
+$ python main --style at_sign "Some user text"
+@@@@ Some user text @@@
 ```
 
 ### Цель
 
-- Познакомиться с патерном проектирования [MVC](https://ru.wikipedia.org/wiki/Model-View-Controller),
-попрактиковаться в разботке приложений, используя данный патерн.
+- Познакомиться с паттерном проектирования [MVC](https://ru.wikipedia.org/wiki/Model-View-Controller), попрактиковаться в разработке приложений с его использованием.
 - Закрепить знания по разработке консольных приложений с предыдущих сессий.
 
 ### Ключевые понятия / инструменты
